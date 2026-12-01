@@ -11,13 +11,16 @@ const DATA = {
   tagline: {
     fr: "Étudiant ingénieur en informatique à l'ENSEEIHT, passionné par les réseaux et la cybersécurité.",
     en: "Computer science engineering student at ENSEEIHT, passionate about networks and cybersecurity." },
+  intro: {
+    fr: "Étudiant en 4e année d'école d'ingénieur à l'ENSEEIHT à Toulouse (parcours ASR), passionné par les réseaux, la cybersécurité et les systèmes. Je recherche un stage de 8 semaines en entreprise ou en laboratoire à partir du 7 juin.",
+    en: "4th-year engineering student at ENSEEIHT in Toulouse (ASR track), passionate about networks, cybersecurity and systems. Looking for an 8-week internship in a company or research lab starting June 7." },
   chips: { fr: ["ENSEEIHT (N7), Toulouse", "Parcours ASR : Architecture Système et Réseau", "Promo 2028"],
            en: ["ENSEEIHT (N7), Toulouse", "ASR track: System & Network Architecture", "Class of 2028"] },
 
   // >>> CV : mets ici les liens (PDF dans assets/ ou lien externe) <<<
   cv: [
-    { label: { fr: "CV en français", en: "CV in French" }, url: "assets/CV_Gratien_Catusse_FR.pdf" },
-    { label: { fr: "CV en anglais", en: "CV in English" }, url: "assets/CV_Gratien_Catusse_EN.pdf" }
+    { label: { fr: "CV en français", en: "CV in French" }, url: "assets/CV%20Gratien%20Catusse_FR.pdf" },
+    { label: { fr: "CV en anglais", en: "CV in English" }, url: "assets/CV_Gratien_Catusse.pdf" }
   ],
 
   skills: [
@@ -120,7 +123,7 @@ function render() {
 
   const tagIds = [...new Set(DATA.projects.flatMap(p => p.tags))];
   const sections = {
-    home: `<section id="home" class="hero"><div><h1>${esc(DATA.name)}</h1><p>${esc(t(DATA.tagline))}</p><p class="chips">${chips(DATA.chips)}</p>
+    home: `<section id="home" class="hero"><div><h1>${esc(DATA.name)}</h1><p>${esc(t(DATA.tagline))}</p>${DATA.intro ? `<p class="intro">${esc(t(DATA.intro))}</p>` : ""}<p class="chips">${chips(DATA.chips)}</p>
       <a class="btn" href="#projects">${u.see}</a><a class="btn ghost" href="#contact">${u.write}</a></div>
       <img alt="${esc(DATA.name)}" src="assets/photo.jpg" onerror="this.style.display='none'"></section>`,
 
