@@ -12,8 +12,8 @@ const DATA = {
     fr: "Étudiant ingénieur en informatique à l'ENSEEIHT, passionné par les réseaux et la cybersécurité.",
     en: "Computer science engineering student at ENSEEIHT, passionate about networks and cybersecurity." },
   intro: {
-    fr: "Étudiant en 4e année d'école d'ingénieur à l'ENSEEIHT à Toulouse (parcours ASR), passionné par les réseaux, la cybersécurité et les systèmes. Je recherche un stage de 8 semaines en entreprise ou en laboratoire à partir du 7 juin.",
-    en: "4th-year engineering student at ENSEEIHT in Toulouse (ASR track), passionate about networks, cybersecurity and systems. Looking for an 8-week internship in a company or research lab starting June 7." },
+    fr: "Étudiant en 4e année d'école d'ingénieur à l'ENSEEIHT à Toulouse (parcours ASR), passionné par les réseaux, la cybersécurité et les systèmes. Je recherche un stage de 8 semaines en entreprise ou en laboratoire à partir du 7 juin 2027.",
+    en: "4th-year engineering student at ENSEEIHT in Toulouse (ASR track), passionate about networks, cybersecurity and systems. Looking for an 8-week internship in a company or research lab starting June 7, 2027." },
   chips: { fr: ["ENSEEIHT (N7), Toulouse", "Parcours ASR : Architecture Système et Réseau", "Promo 2028"],
            en: ["ENSEEIHT (N7), Toulouse", "ASR track: System & Network Architecture", "Class of 2028"] },
 
