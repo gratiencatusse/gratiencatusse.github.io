@@ -123,8 +123,9 @@ function render() {
 
   const tagIds = [...new Set(DATA.projects.flatMap(p => p.tags))];
   const sections = {
-    home: `<section id="home" class="hero"><div><h1>${esc(DATA.name)}</h1><p>${esc(t(DATA.tagline))}</p>${DATA.intro ? `<p class="intro">${esc(t(DATA.intro))}</p>` : ""}<p class="chips">${chips(DATA.chips)}</p>
-      <a class="btn" href="#projects">${u.see}</a><a class="btn ghost" href="#contact">${u.write}</a></div>
+    home: `<section id="home" class="hero"><div class="hero-main"><h1>${esc(DATA.name)}</h1><p>${esc(t(DATA.tagline))}</p><p class="chips">${chips(DATA.chips)}</p>
+      <div class="hero-cta"><a class="btn" href="#projects">${u.see}</a><a class="btn ghost" href="#contact">${u.write}</a></div>
+      ${DATA.intro ? `<p class="intro">${esc(t(DATA.intro))}</p>` : ""}</div>
       <img alt="${esc(DATA.name)}" src="assets/photo.jpg" onerror="this.style.display='none'"></section>`,
 
     projects: `<section id="projects"><h2>${u.projects}</h2>
