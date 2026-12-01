@@ -17,7 +17,7 @@ const DATA = {
   // >>> CV : mets ici les liens (PDF dans assets/ ou lien externe) <<<
   cv: [
     { label: { fr: "CV en français", en: "CV in French" }, url: "assets/CV_Gratien_Catusse_FR.pdf" },
-    { label: { fr: "CV en anglais", en: "CV in English" }, url: "assets/CV_Gratien_Catusse.pdf" }
+    { label: { fr: "CV en anglais", en: "CV in English" }, url: "assets/CV_Gratien_Catusse_EN.pdf" }
   ],
 
   skills: [
