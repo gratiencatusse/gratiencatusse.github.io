@@ -102,7 +102,7 @@ const UI = {
 // =====================================================
 const $ = s => document.querySelector(s);
 const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
-let lang = "fr", tag = "all";
+let lang = "fr", tag = "all", io = null, spy = null;
 try { lang = localStorage.getItem("lang") || ((navigator.language || "fr").slice(0, 2) === "en" ? "en" : "fr"); } catch (e) {}
 const t = v => (v && typeof v === "object" && "fr" in v) ? (v[lang] ?? v.fr) : v;
 const chips = a => (t(a) || []).map(x => `<span class="chip">${esc(t(x))}</span>`).join("");
@@ -112,7 +112,11 @@ function render() {
   const u = UI[lang];
   document.documentElement.lang = lang;
   document.querySelectorAll(".lang button").forEach(b => b.classList.toggle("on", b.dataset.l === lang));
-  const li = $("#linkedin"); if (DATA.linkedin) { li.href = DATA.linkedin; li.hidden = false; }
+  const li = $("#linkedin");
+  if (li) {
+    if (DATA.linkedin) { li.href = DATA.linkedin; li.hidden = false; }
+    else { li.hidden = true; }
+  }
 
   const tagIds = [...new Set(DATA.projects.flatMap(p => p.tags))];
   const sections = {
@@ -122,15 +126,15 @@ function render() {
 
     projects: `<section id="projects"><h2>${u.projects}</h2>
       <h3>${u.skills}</h3><div class="grid">${DATA.skills.map(g => card(`<h4>${esc(t(g.title))}</h4><ul class="skills-list">${g.items.map(i => `<li class="skill">${i.i
-        ? `<img alt="" src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/${i.i}/${i.i}-original.svg" onerror="this.remove()">` : ""}${esc(t(i.n))}</li>`).join("")}</ul>`)).join("")}</div>
-      <div class="filters" style="margin-top:2rem">${["all", ...tagIds].map(k => `<button data-tag="${k}" class="${k === tag ? "on" : ""}">${k === "all" ? u.all : esc(t(DATA.tagLabels[k]))}</button>`).join("")}</div>
+        ? `<img alt="" src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/${encodeURIComponent(i.i)}/${encodeURIComponent(i.i)}-original.svg" onerror="this.remove()">` : ""}${esc(t(i.n))}</li>`).join("")}</ul>`)).join("")}</div>
+      <div class="filters" style="margin-top:2rem">${["all", ...tagIds].map(k => `<button type="button" data-tag="${esc(k)}" class="${k === tag ? "on" : ""}">${k === "all" ? u.all : esc(t(DATA.tagLabels[k] || k))}</button>`).join("")}</div>
       <div class="grid">${DATA.projects.filter(p => tag === "all" || p.tags.includes(tag)).map(p => card(
         `${p.image ? `<img class="thumb" alt="" src="${esc(p.image)}" onerror="this.remove()">` : ""}<span class="badge">${esc(t(p.badge))}</span><h4>${esc(t(p.title))}</h4><p>${esc(t(p.desc))}</p>
-         <div class="chips">${chips(p.stack)}</div><p>${p.links.map(l => `<a href="${esc(l.url)}" target="_blank" rel="noopener">${esc(t(l.label))}</a>`).join("")}</p>`)).join("")}</div></section>`,
+         <div class="chips">${chips(p.stack)}</div>${p.links && p.links.length ? `<p>${p.links.map(l => `<a href="${esc(l.url)}" target="_blank" rel="noopener">${esc(t(l.label))}</a>`).join("")}</p>` : ""}`)).join("")}</div></section>`,
 
-    cv: `<section id="cv"><h2>${u.cv}</h2><p>${u.cvText}</p><div>${DATA.cv.map((c, i) => `<a class="btn ${i ? "ghost" : ""}" href="${esc(c.url)}" target="_blank" rel="noopener">${esc(t(c.label))}</a>`).join("")}</div>
+    cv: `<section id="cv"><h2>${u.cv}</h2><p>${u.cvText}</p><div id="cv-buttons">${DATA.cv.map((c, i) => `<a class="btn ${i ? "ghost" : ""}" href="${esc(c.url)}" target="_blank" rel="noopener">${esc(t(c.label))}</a>`).join("")}</div>
       <h3>${u.exp}</h3><div class="timeline">${DATA.experiences.map(x => card(`<span class="date">${esc(t(x.date))}</span><div class="company">${x.domain
-        ? `<img alt="" src="https://www.google.com/s2/favicons?domain=${x.domain}&sz=64" onerror="this.remove()">` : ""}<h4>${esc(t(x.title))}</h4></div><p>${esc(t(x.place))}</p><ul>${t(x.points).map(p => `<li>${esc(p)}</li>`).join("")}</ul>`)).join("")}</div></section>`,
+        ? `<img alt="" src="https://www.google.com/s2/favicons?domain=${encodeURIComponent(x.domain)}&sz=64" onerror="this.remove()">` : ""}<h4>${esc(t(x.title))}</h4></div>${t(x.place) ? `<p>${esc(t(x.place))}</p>` : ""}<ul>${t(x.points).map(p => `<li>${esc(p)}</li>`).join("")}</ul>`)).join("")}</div></section>`,
 
     mobility: `<section id="mobility"><h2>${u.mobility}</h2>
       <h3>${u.langs}</h3><div class="grid">${DATA.mobility.languages.map(l => card(`<h4>${esc(t(l.n))}</h4><p>${esc(t(l.l))}</p>`)).join("")}</div>
@@ -140,7 +144,7 @@ function render() {
     engagement: `<section id="engagement"><h2>${u.engagement}</h2><div class="grid">${DATA.engagement.map(e => card(`<h4>${esc(t(e.title))}</h4><p>${esc(t(e.text))}</p>`)).join("")}</div></section>`,
     sports: `<section id="sports"><h2>${u.sports}</h2><div class="grid">${DATA.sports.map(e => card(`<h4>${esc(t(e.title))}</h4><p>${esc(t(e.text))}</p>`)).join("")}</div></section>`,
     contact: `<section id="contact"><h2>${u.contact}</h2><p>${u.contactText}</p><div class="chips">
-      <a class="btn" href="mailto:${DATA.email}">${esc(DATA.email)}</a>${DATA.github ? `<a class="btn ghost" href="${DATA.github}" target="_blank" rel="noopener">GitHub</a>` : ""}${DATA.linkedin ? `<a class="btn ghost" href="${DATA.linkedin}" target="_blank" rel="noopener">LinkedIn</a>` : ""}</div></section>`
+      <a class="btn" href="mailto:${esc(DATA.email)}">${esc(DATA.email)}</a>${DATA.github ? `<a class="btn ghost" href="${esc(DATA.github)}" target="_blank" rel="noopener">GitHub</a>` : ""}${DATA.linkedin ? `<a class="btn ghost" href="${esc(DATA.linkedin)}" target="_blank" rel="noopener">LinkedIn</a>` : ""}</div></section>`
   };
   const empty = { engagement: !DATA.engagement.length, sports: !DATA.sports.length };
   const ids = Object.keys(sections).filter(k => !empty[k]);
@@ -148,12 +152,15 @@ function render() {
   $("#menu").innerHTML = ids.map(k => `<a href="#${k}">${u[k]}</a>`).join("");
   $("#footer").textContent = `© ${new Date().getFullYear()} ${DATA.name}`;
 
+  if (io) io.disconnect();
+  if (spy) spy.disconnect();
+
   document.querySelectorAll(".filters button").forEach(b => b.onclick = () => { tag = b.dataset.tag; const y = scrollY; render(); scrollTo(0, y); });
-  const io = new IntersectionObserver(es => es.forEach(e => e.isIntersecting && e.target.classList.add("in")), { threshold: .1 });
+  io = new IntersectionObserver(es => es.forEach(e => e.isIntersecting && e.target.classList.add("in")), { threshold: .1 });
   document.querySelectorAll(".reveal").forEach(e => io.observe(e));
-  const spy = new IntersectionObserver(es => es.forEach(e => e.isIntersecting &&
+  spy = new IntersectionObserver(es => es.forEach(e => e.isIntersecting &&
     document.querySelectorAll("#menu a").forEach(a => a.classList.toggle("active", a.hash === "#" + e.target.id))), { rootMargin: "-50% 0px -50% 0px" });
-  ids.forEach(k => spy.observe(document.getElementById(k)));
+  ids.forEach(k => { const el = document.getElementById(k); if (el) spy.observe(el); });
 }
 
 document.querySelectorAll(".lang button").forEach(b => b.onclick = () => { lang = b.dataset.l; try { localStorage.setItem("lang", lang); } catch (e) {} render(); });
